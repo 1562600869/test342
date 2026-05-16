@@ -1,0 +1,24 @@
+[
+  {
+    "id": "shop_001",
+    "sellerId": "user_001",
+    "name": "匠心手作工坊",
+    "description": "专注于传统手工技艺，每一件作品都蕴含着匠人的心血与温度。主营陶艺、木雕、编织等手工艺品。",
+    "avatar": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=200&h=200&fit=crop",
+    "coverImage": "https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?w=1200&h=400&fit=crop",
+    "totalRating": 768,
+    "reviewCount": 160,
+    "createdAt": "2024-01-01T00:00:00Z"
+  },
+  {
+    "id": "shop_002",
+    "sellerId": "user_002",
+    "name": "莉莉的布艺坊",
+    "description": "原创布艺设计，手工缝制每一件作品，注重细节，追求品质。",
+    "avatar": "https://images.unsplash.com/photo-1544717305-2782549b5136?w=200&h=200&fit=crop",
+    "coverImage": "https://images.unsplash.com/photo-1558171813-4c088753af8f?w=1200&h=400&fit=crop",
+    "totalRating": 441,
+    "reviewCount": 90,
+    "createdAt": "2024-01-02T00:00:00Z"
+  }
+]

@@ -1,0 +1,116 @@
+[
+  {
+    "id": "prod_001",
+    "shopId": "shop_001",
+    "title": "手工陶瓷茶杯套装",
+    "description": "采用景德镇高岭土，经1300度高温烧制而成。每只杯子都有独特的纹理，手感温润，适合品茶送礼。",
+    "price": 29900,
+    "stock": 50,
+    "craft": "陶艺",
+    "material": "陶瓷",
+    "images": [
+      "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe21f?w=600&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1578749556568-bc2c40e6a8a1?w=600&h=600&fit=crop"
+    ],
+    "category": "茶具",
+    "customizable": true,
+    "status": "published",
+    "sales": 128,
+    "createdAt": "2024-01-10T00:00:00Z"
+  },
+  {
+    "id": "prod_002",
+    "shopId": "shop_001",
+    "title": "原木雕刻摆件-小鹿",
+    "description": "精选胡桃木，纯手工雕刻。每一道木纹都是独一无二的，是自然与工艺的完美结合。",
+    "price": 45800,
+    "stock": 20,
+    "craft": "木雕",
+    "material": "胡桃木",
+    "images": [
+      "https://images.unsplash.com/photo-1577979773923-5e88bfc7c50e?w=600&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1578301978162-7aae4d953f95?w=600&h=600&fit=crop"
+    ],
+    "category": "摆件",
+    "customizable": false,
+    "status": "published",
+    "sales": 76,
+    "createdAt": "2024-01-12T00:00:00Z"
+  },
+  {
+    "id": "prod_003",
+    "shopId": "shop_002",
+    "title": "手工布艺 tote 包",
+    "description": "原创设计，手工缝制。采用进口棉麻面料，结实耐用，内部多口袋设计，实用与美观并存。",
+    "price": 18900,
+    "stock": 100,
+    "craft": "布艺",
+    "material": "棉麻",
+    "images": [
+      "https://images.unsplash.com/photo-1544816155-12df9643f363?w=600&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1566150905458-1bf1fb373b77?w=600&h=600&fit=crop"
+    ],
+    "category": "箱包",
+    "customizable": true,
+    "status": "published",
+    "sales": 245,
+    "createdAt": "2024-01-08T00:00:00Z"
+  },
+  {
+    "id": "prod_004",
+    "shopId": "shop_002",
+    "title": "刺绣香囊-艾草",
+    "description": "传统苏绣工艺，内装天然艾草。精美刺绣图案，香气清新怡人，可挂于车内或衣柜。",
+    "price": 6800,
+    "stock": 200,
+    "craft": "刺绣",
+    "material": "丝绸",
+    "images": [
+      "https://images.unsplash.com/photo-1606722590583-6951b5ea92ad?w=600&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1602491674275-316d65054b05?w=600&h=600&fit=crop"
+    ],
+    "category": "配饰",
+    "customizable": true,
+    "status": "published",
+    "sales": 312,
+    "createdAt": "2024-01-15T00:00:00Z"
+  },
+  {
+    "id": "prod_005",
+    "shopId": "shop_001",
+    "title": "手工编织藤椅",
+    "description": "精选天然藤条，老师傅手工编织。舒适透气，自然环保，适用于阳台、书房。",
+    "price": 89900,
+    "stock": 15,
+    "craft": "编织",
+    "material": "藤条",
+    "images": [
+      "https://images.unsplash.com/photo-1506439773649-6e0eb8cfb237?w=600&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&h=600&fit=crop"
+    ],
+    "category": "家具",
+    "customizable": false,
+    "status": "published",
+    "sales": 42,
+    "createdAt": "2024-01-20T00:00:00Z"
+  },
+  {
+    "id": "prod_006",
+    "shopId": "shop_001",
+    "title": "手工皮革钱包",
+    "description": "头层牛皮，手工缝制。简约设计，经久耐用，可定制刻字。",
+    "price": 35800,
+    "stock": 30,
+    "craft": "皮艺",
+    "material": "头层牛皮",
+    "images": [
+      "https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1590874103328-eac39a15e51d?w=600&h=600&fit=crop"
+    ],
+    "category": "皮具",
+    "customizable": true,
+    "status": "published",
+    "sales": 89,
+    "createdAt": "2024-01-25T00:00:00Z"
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "review_001",
+    "orderId": "order_001",
+    "productId": "prod_001",
+    "userId": "user_003",
+    "shopId": "shop_001",
+    "content": "非常棒的手工茶杯！手感温润，刻字也很精致。包装用心，送礼很有面子。",
+    "images": [
+      "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600&h=600&fit=crop"
+    ],
+    "rating": 5,
+    "reply": "感谢您的喜爱与支持！我们会继续用心做好每一件作品，期待您的再次光临！",
+    "createdAt": "2024-02-06T12:00:00Z"
+  }
+]

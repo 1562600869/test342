@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>购物车 - 手工艺品市集</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="/" class="logo">🎨 手工艺品市集</a>
+                <div class="nav-links">
+                    <a href="/">首页</a>
+                    <a href="/cart" class="active">购物车</a>
+                    <a href="/orders">我的订单</a>
+                    <a href="/seller">卖家中心</a>
+                    <a href="/login">登录</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="cart-page">
+            <h1 class="section-title">🛒 我的购物车</h1>
+            <div id="cart-items">
+            </div>
+            <div class="cart-summary" id="cart-summary" style="display:none;">
+                <div class="cart-total">合计：<span id="total-price">¥0.00</span></div>
+                <button class="btn btn-primary" onclick="checkout()">结算</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>手工艺品市集致力于连接手工艺人与爱好者，让匠心之作被更多人发现。</p>
+                </div>
+                <div class="footer-section">
+                    <h3>商家入驻</h3>
+                    <p>欢迎手工艺创作者入驻开店，分享您的作品与技艺。</p>
+                </div>
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <p>邮箱：contact@craftmarket.com</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/utils.js"></script>
+    <script>
+        let cartItems = [];
+
+        async function loadCart() {
+            const result = await API.getCart();
+            if (result.success) {
+                cartItems = result.items;
+                renderCart();
+            }
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items');
+            const summary = document.getElementById('cart-summary');
+
+            if (cartItems.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <h3>购物车是空的</h3>
+                        <p>去看看有什么精美的手工艺品吧！</p>
+                        <a href="/" class="btn btn-primary">去逛逛</a>
+                    </div>
+                `;
+                summary.style.display = 'none';
+                return;
+            }
+
+            let total = 0;
+            container.innerHTML = cartItems.map(item => {
+                const product = item.product;
+                const subtotal = product.price * item.quantity;
+                total += subtotal;
+                return `
+                    <div class="cart-item">
+                        <img class="cart-item-image" src="${product.images[0]}" alt="${product.title}">
+                        <div class="cart-item-info">
+                            <div class="cart-item-title">${product.title}</div>
+                            ${item.customRequest ? `
+                                <div class="cart-item-custom">
+                                    ✏️ 定制需求：${item.customRequest}
+                                </div>
+                            ` : ''}
+                            <div class="cart-item-price">${Utils.formatPrice(product.price)}</div>
+                        </div>
+                        <div class="cart-item-actions">
+                            <div class="quantity-controls">
+                                <button onclick="updateQuantity('${item.id}', ${item.quantity - 1})">-</button>
+                                <input type="text" value="${item.quantity}" readonly>
+                                <button onclick="updateQuantity('${item.id}', ${item.quantity + 1})">+</button>
+                            </div>
+                            <span class="cart-remove" onclick="removeItem('${item.id}')">🗑️ 删除</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('total-price').textContent = Utils.formatPrice(total);
+            summary.style.display = 'flex';
+        }
+
+        async function updateQuantity(itemId, quantity) {
+            if (quantity < 1) return;
+            const result = await API.updateCartItem(itemId, quantity);
+            if (result.success) {
+                loadCart();
+            }
+        }
+
+        async function removeItem(itemId) {
+            const result = await API.removeFromCart(itemId);
+            if (result.success) {
+                Utils.showToast('已从购物车移除');
+                loadCart();
+            }
+        }
+
+        async function checkout() {
+            const result = await API.checkout();
+            if (result.success) {
+                Utils.showToast('下单成功！');
+                window.location.href = '/orders';
+            } else {
+                Utils.showToast('结算失败，请重试', true);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadCart);
+    </script>
+</body>
+</html>

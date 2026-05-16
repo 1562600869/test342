@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>手工艺品市集 - 发现匠心之作</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="/" class="logo">🎨 手工艺品市集</a>
+                <div class="nav-links">
+                    <a href="/" class="active">首页</a>
+                    <a href="/cart">购物车</a>
+                    <a href="/orders">我的订单</a>
+                    <a href="/seller">卖家中心</a>
+                    <a href="/login">登录</a>
+                    <a href="/cart" class="cart-icon">
+                        🛒
+                        <span class="cart-badge" id="cart-count">0</span>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="hot-section">
+            <h2 class="section-title">🔥 热门商品排行</h2>
+            <div class="hot-list" id="hot-list">
+            </div>
+        </div>
+
+        <div class="filter-bar">
+            <div class="filter-group">
+                <label>工艺类型</label>
+                <select id="craft-filter">
+                    <option value="">全部</option>
+                    <option value="陶艺">陶艺</option>
+                    <option value="木雕">木雕</option>
+                    <option value="布艺">布艺</option>
+                    <option value="刺绣">刺绣</option>
+                    <option value="编织">编织</option>
+                    <option value="皮艺">皮艺</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>材料</label>
+                <select id="material-filter">
+                    <option value="">全部</option>
+                    <option value="陶瓷">陶瓷</option>
+                    <option value="胡桃木">胡桃木</option>
+                    <option value="棉麻">棉麻</option>
+                    <option value="丝绸">丝绸</option>
+                    <option value="藤条">藤条</option>
+                    <option value="头层牛皮">头层牛皮</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>最低价格</label>
+                <input type="number" id="min-price" placeholder="¥0" min="0">
+            </div>
+            <div class="filter-group">
+                <label>最高价格</label>
+                <input type="number" id="max-price" placeholder="¥10000" min="0">
+            </div>
+            <button class="btn btn-primary" onclick="loadProducts()">筛选</button>
+        </div>
+
+        <h2 class="section-title">全部商品</h2>
+        <div class="products-grid" id="products-grid">
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>手工艺品市集致力于连接手工艺人与爱好者，让匠心之作被更多人发现。</p>
+                </div>
+                <div class="footer-section">
+                    <h3>商家入驻</h3>
+                    <p>欢迎手工艺创作者入驻开店，分享您的作品与技艺。</p>
+                </div>
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <p>邮箱：contact@craftmarket.com</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/utils.js"></script>
+    <script>
+        let cartCount = 0;
+
+        async function loadHotProducts() {
+            const result = await API.getHotProducts();
+            if (result.success) {
+                const list = document.getElementById('hot-list');
+                list.innerHTML = result.products.map((p, index) => `
+                    <div class="hot-item" onclick="goToProduct('${p.id}')">
+                        <div class="hot-rank">${index + 1}</div>
+                        <img class="hot-image" src="${p.images[0]}" alt="${p.title}">
+                        <div class="hot-content">
+                            <div class="hot-title">${p.title}</div>
+                            <div class="hot-price">${Utils.formatPrice(p.price)}</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        async function loadProducts() {
+            const params = {
+                craft: document.getElementById('craft-filter').value,
+                material: document.getElementById('material-filter').value,
+                minPrice: document.getElementById('min-price').value,
+                maxPrice: document.getElementById('max-price').value,
+            };
+            const result = await API.getProducts(params);
+            if (result.success) {
+                const grid = document.getElementById('products-grid');
+                grid.innerHTML = result.products.map(p => `
+                    <div class="product-card" onclick="goToProduct('${p.id}')">
+                        <img class="product-image" src="${p.images[0]}" alt="${p.title}">
+                        <div class="product-info">
+                            ${p.customizable ? '<span class="customizable-badge">✨ 可定制</span>' : ''}
+                            <div class="product-title">${p.title}</div>
+                            <div class="product-price">${Utils.formatPrice(p.price)}</div>
+                            <div class="product-meta">
+                                <span>工艺: ${p.craft}</span>
+                                <span>材料: ${p.material}</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function goToProduct(id) {
+            window.location.href = `/product/${id}`;
+        }
+
+        async function updateCartCount() {
+            const result = await API.getCart();
+            if (result.success) {
+                cartCount = result.items.length;
+                document.getElementById('cart-count').textContent = cartCount;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadHotProducts();
+            loadProducts();
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>

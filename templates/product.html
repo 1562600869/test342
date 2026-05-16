@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品详情 - 手工艺品市集</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="/" class="logo">🎨 手工艺品市集</a>
+                <div class="nav-links">
+                    <a href="/">首页</a>
+                    <a href="/cart">购物车</a>
+                    <a href="/orders">我的订单</a>
+                    <a href="/seller">卖家中心</a>
+                    <a href="/login">登录</a>
+                    <a href="/cart" class="cart-icon">
+                        🛒
+                        <span class="cart-badge" id="cart-count">0</span>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="product-detail" id="product-detail">
+            <div class="product-images">
+                <img class="main-image" id="main-image" src="" alt="">
+                <div class="thumbnail-list" id="thumbnails">
+                </div>
+            </div>
+            <div class="product-content">
+                <h1 class="product-detail-title" id="product-title"></h1>
+                <div class="product-detail-price" id="product-price"></div>
+                <p class="product-detail-desc" id="product-desc"></p>
+
+                <div class="product-detail-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">工艺类型</span>
+                        <span class="meta-value" id="product-craft"></span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">材料</span>
+                        <span class="meta-value" id="product-material"></span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">库存</span>
+                        <span class="meta-value" id="product-stock"></span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">分类</span>
+                        <span class="meta-value" id="product-category"></span>
+                    </div>
+                </div>
+
+                <div id="customization-section" class="customization-section" style="display:none;">
+                    <h3>✏️ 定制需求</h3>
+                    <textarea id="custom-request" placeholder="请描述您的定制需求，如颜色、尺寸、刻字内容等..."></textarea>
+                </div>
+
+                <div class="quantity-selector">
+                    <label>数量</label>
+                    <div class="quantity-controls">
+                        <button onclick="changeQuantity(-1)">-</button>
+                        <input type="text" id="quantity" value="1" readonly>
+                        <button onclick="changeQuantity(1)">+</button>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" onclick="addToCart()">
+                        🛒 加入购物车
+                    </button>
+                    <button class="btn btn-primary" onclick="buyNow()">
+                        立即购买
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="review-section">
+            <h2 class="section-title">用户评价</h2>
+            <div class="review-list" id="review-list">
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>手工艺品市集致力于连接手工艺人与爱好者，让匠心之作被更多人发现。</p>
+                </div>
+                <div class="footer-section">
+                    <h3>商家入驻</h3>
+                    <p>欢迎手工艺创作者入驻开店，分享您的作品与技艺。</p>
+                </div>
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <p>邮箱：contact@craftmarket.com</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/utils.js"></script>
+    <script>
+        let product = null;
+        let currentImageIndex = 0;
+        let quantity = 1;
+
+        function getProductId() {
+            const path = window.location.pathname;
+            return path.split('/').pop();
+        }
+
+        async function loadProduct() {
+            const productId = getProductId();
+            const result = await API.getProduct(productId);
+            if (result.success) {
+                product = result.product;
+                renderProduct();
+                loadReviews(productId);
+            }
+        }
+
+        function renderProduct() {
+            document.getElementById('product-title').textContent = product.title;
+            document.getElementById('product-price').textContent = Utils.formatPrice(product.price);
+            document.getElementById('product-desc').textContent = product.description;
+            document.getElementById('product-craft').textContent = product.craft;
+            document.getElementById('product-material').textContent = product.material;
+            document.getElementById('product-stock').textContent = product.stock + ' 件';
+            document.getElementById('product-category').textContent = product.category;
+
+            document.getElementById('main-image').src = product.images[0];
+            const thumbnails = document.getElementById('thumbnails');
+            thumbnails.innerHTML = product.images.map((img, index) => `
+                <img class="thumbnail ${index === 0 ? 'active' : ''}" 
+                     src="${img}" 
+                     onclick="changeMainImage(${index})"
+                     alt="">
+            `).join('');
+
+            if (product.customizable) {
+                document.getElementById('customization-section').style.display = 'block';
+            }
+        }
+
+        function changeMainImage(index) {
+            currentImageIndex = index;
+            document.getElementById('main-image').src = product.images[index];
+            document.querySelectorAll('.thumbnail').forEach((thumb, i) => {
+                thumb.classList.toggle('active', i === index);
+            });
+        }
+
+        function changeQuantity(delta) {
+            quantity = Math.max(1, Math.min(product.stock, quantity + delta));
+            document.getElementById('quantity').value = quantity;
+        }
+
+        async function addToCart() {
+            const customRequest = document.getElementById('custom-request').value;
+            const result = await API.addToCart({
+                productId: product.id,
+                quantity: quantity,
+                customRequest: customRequest
+            });
+            if (result.success) {
+                Utils.showToast('已添加到购物车！');
+                updateCartCount();
+            } else {
+                Utils.showToast('添加失败，请重试', true);
+            }
+        }
+
+        async function buyNow() {
+            await addToCart();
+            window.location.href = '/cart';
+        }
+
+        async function loadReviews(productId) {
+            const result = await API.getReviews(productId);
+            if (result.success) {
+                const list = document.getElementById('review-list');
+                if (result.reviews.length === 0) {
+                    list.innerHTML = '<div class="empty-state"><h3>暂无评价</h3><p>成为第一个评价该商品的用户吧！</p></div>';
+                } else {
+                    list.innerHTML = result.reviews.map(r => `
+                        <div class="review-item">
+                            <div class="review-header">
+                                <div class="review-user">
+                                    <img class="review-avatar" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop" alt="">
+                                    <span class="review-username">买家用户</span>
+                                </div>
+                                <div class="review-rating">${Utils.renderStars(r.rating)}</div>
+                            </div>
+                            <div class="review-content">${r.content}</div>
+                            ${r.images.length ? `
+                                <div class="review-images">
+                                    ${r.images.map(img => `<img class="review-image" src="${img}" alt="">`).join('')}
+                                </div>
+                            ` : ''}
+                            ${r.reply ? `
+                                <div class="review-reply">
+                                    <div class="review-reply-label">卖家回复：</div>
+                                    ${r.reply}
+                                </div>
+                            ` : ''}
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+
+        async function updateCartCount() {
+            const result = await API.getCart();
+            if (result.success) {
+                document.getElementById('cart-count').textContent = result.items.length;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProduct();
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>

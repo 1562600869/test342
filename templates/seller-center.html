@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>卖家中心 - 手工艺品市集</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="/" class="logo">🎨 手工艺品市集</a>
+                <div class="nav-links">
+                    <a href="/">首页</a>
+                    <a href="/cart">购物车</a>
+                    <a href="/orders">我的订单</a>
+                    <a href="/seller" class="active">卖家中心</a>
+                    <a href="/login">登录</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="seller-page">
+            <h1 class="section-title">🏪 卖家中心</h1>
+
+            <div class="seller-tabs">
+                <button class="seller-tab active" onclick="switchTab('products')">商品管理</button>
+                <button class="seller-tab" onclick="switchTab('orders')">订单管理</button>
+                <button class="seller-tab" onclick="switchTab('reviews')">评价管理</button>
+            </div>
+
+            <div id="tab-products" class="seller-content active">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                    <h2>我的商品</h2>
+                    <button class="btn btn-primary" onclick="showAddProductForm()">+ 发布商品</button>
+                </div>
+
+                <div id="add-product-form" style="display: none; background: var(--bg); padding: 24px; border-radius: 12px; margin-bottom: 24px;">
+                    <h3 style="margin-bottom: 16px;">发布新商品</h3>
+                    <div class="form-group">
+                        <label>商品标题</label>
+                        <input type="text" id="new-title" placeholder="请输入商品标题">
+                    </div>
+                    <div class="form-group">
+                        <label>商品描述</label>
+                        <textarea id="new-description" rows="4" placeholder="请输入商品描述"></textarea>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                        <div class="form-group">
+                            <label>价格（分）</label>
+                            <input type="number" id="new-price" placeholder="例如：29900 表示 ¥299.00">
+                        </div>
+                        <div class="form-group">
+                            <label>库存</label>
+                            <input type="number" id="new-stock" placeholder="请输入库存数量">
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                        <div class="form-group">
+                            <label>工艺类型</label>
+                            <select id="new-craft">
+                                <option value="陶艺">陶艺</option>
+                                <option value="木雕">木雕</option>
+                                <option value="布艺">布艺</option>
+                                <option value="刺绣">刺绣</option>
+                                <option value="编织">编织</option>
+                                <option value="皮艺">皮艺</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>材料</label>
+                            <select id="new-material">
+                                <option value="陶瓷">陶瓷</option>
+                                <option value="胡桃木">胡桃木</option>
+                                <option value="棉麻">棉麻</option>
+                                <option value="丝绸">丝绸</option>
+                                <option value="藤条">藤条</option>
+                                <option value="头层牛皮">头层牛皮</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                        <div class="form-group">
+                            <label>分类</label>
+                            <select id="new-category">
+                                <option value="茶具">茶具</option>
+                                <option value="摆件">摆件</option>
+                                <option value="箱包">箱包</option>
+                                <option value="配饰">配饰</option>
+                                <option value="家具">家具</option>
+                                <option value="皮具">皮具</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>商品状态</label>
+                            <select id="new-status">
+                                <option value="published">立即发布</option>
+                                <option value="draft">保存草稿</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>图片URL（多个用逗号分隔）</label>
+                        <input type="text" id="new-images" placeholder="https://example.com/img1.jpg, https://example.com/img2.jpg">
+                    </div>
+                    <div class="form-group">
+                        <label style="display: flex; align-items: center; gap: 8px;">
+                            <input type="checkbox" id="new-customizable">
+                            支持定制（买家可填写定制需求）
+                        </label>
+                    </div>
+                    <div style="display: flex; gap: 12px;">
+                        <button class="btn btn-primary" onclick="submitProduct()">提交</button>
+                        <button class="btn btn-secondary" onclick="hideAddProductForm()">取消</button>
+                    </div>
+                </div>
+
+                <div id="seller-products-list"></div>
+            </div>
+
+            <div id="tab-orders" class="seller-content">
+                <h2 style="margin-bottom: 24px;">订单管理</h2>
+                <div id="seller-orders-list"></div>
+            </div>
+
+            <div id="tab-reviews" class="seller-content">
+                <h2 style="margin-bottom: 24px;">评价管理</h2>
+                <div id="seller-reviews-list"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>手工艺品市集致力于连接手工艺人与爱好者，让匠心之作被更多人发现。</p>
+                </div>
+                <div class="footer-section">
+                    <h3>商家入驻</h3>
+                    <p>欢迎手工艺创作者入驻开店，分享您的作品与技艺。</p>
+                </div>
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <p>邮箱：contact@craftmarket.com</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/utils.js"></script>
+    <script>
+        let currentTab = 'products';
+
+        function switchTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.seller-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.seller-content').forEach(c => c.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById('tab-' + tab).classList.add('active');
+
+            if (tab === 'products') loadSellerProducts();
+            if (tab === 'orders') loadSellerOrders();
+            if (tab === 'reviews') loadSellerReviews();
+        }
+
+        function showAddProductForm() {
+            document.getElementById('add-product-form').style.display = 'block';
+        }
+
+        function hideAddProductForm() {
+            document.getElementById('add-product-form').style.display = 'none';
+        }
+
+        async function submitProduct() {
+            const data = {
+                shopId: 'shop_001',
+                title: document.getElementById('new-title').value,
+                description: document.getElementById('new-description').value,
+                price: parseInt(document.getElementById('new-price').value),
+                stock: parseInt(document.getElementById('new-stock').value),
+                craft: document.getElementById('new-craft').value,
+                material: document.getElementById('new-material').value,
+                category: document.getElementById('new-category').value,
+                status: document.getElementById('new-status').value,
+                customizable: document.getElementById('new-customizable').checked,
+                images: document.getElementById('new-images').value.split(',').map(s => s.trim()).filter(s => s)
+            };
+
+            if (!data.images.length) {
+                data.images = ['https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&h=600&fit=crop'];
+            }
+
+            const result = await API.createProduct(data);
+            if (result.success) {
+                Utils.showToast('商品发布成功！');
+                hideAddProductForm();
+                loadSellerProducts();
+            } else {
+                Utils.showToast('发布失败，请重试', true);
+            }
+        }
+
+        async function loadSellerProducts() {
+            const result = await API.getProducts();
+            if (result.success) {
+                const products = result.products.filter(p => p.shopId === 'shop_001' || p.shopId === 'shop_002');
+                const container = document.getElementById('seller-products-list');
+
+                if (products.length === 0) {
+                    container.innerHTML = '<div class="empty-state"><h3>暂无商品</h3><p>点击上方按钮发布您的第一件商品吧！</p></div>';
+                    return;
+                }
+
+                container.innerHTML = `
+                    <div style="display: grid; gap: 16px;">
+                        ${products.map(p => `
+                            <div style="display: flex; gap: 16px; padding: 16px; background: var(--bg); border-radius: 12px;">
+                                <img src="${p.images[0]}" style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px;">
+                                <div style="flex: 1;">
+                                    <div style="font-weight: 600; margin-bottom: 8px;">${p.title}</div>
+                                    <div style="color: var(--primary); font-weight: 600; margin-bottom: 8px;">${Utils.formatPrice(p.price)}</div>
+                                    <div style="display: flex; gap: 16px; font-size: 14px; color: var(--text-light);">
+                                        <span>库存: ${p.stock}</span>
+                                        <span>销量: ${p.sales}</span>
+                                        <span>${p.status === 'published' ? '已发布' : '草稿'}</span>
+                                        ${p.customizable ? '<span style="color: var(--success);">支持定制</span>' : ''}
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+        }
+
+        async function loadSellerOrders() {
+            const result = await API.getOrders();
+            if (result.success) {
+                const orders = result.orders.filter(o => o.shopId === 'shop_001' || o.shopId === 'shop_002');
+                const container = document.getElementById('seller-orders-list');
+
+                if (orders.length === 0) {
+                    container.innerHTML = '<div class="empty-state"><h3>暂无订单</h3></div>';
+                    return;
+                }
+
+                container.innerHTML = orders.map(order => {
+                    const totalAmount = order.items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+                    return `
+                        <div class="order-item">
+                            <div class="order-header">
+                                <span class="order-no">订单号：${order.id}</span>
+                                <span class="order-status ${Utils.getStatusClass(order.status)}">${Utils.getStatusText(order.status)}</span>
+                            </div>
+                            <div class="order-products">
+                                ${order.items.map(item => `
+                                    <div class="order-product">
+                                        <img class="order-product-image" src="${item.product?.images?.[0] || ''}" alt="">
+                                        <div class="order-product-info">
+                                            <div class="product-title">${item.product?.title || ''}</div>
+                                            <div>数量：${item.quantity}</div>
+                                            ${item.customRequest ? `<div style="color: var(--primary);">✏️ 定制需求：${item.customRequest}</div>` : ''}
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <div class="order-actions">
+                                <div style="font-weight: 600;">合计：${Utils.formatPrice(totalAmount)}</div>
+                                ${order.status === 'pending_confirmation' ? `
+                                    <button class="btn btn-secondary" onclick="rejectOrder('${order.id}')">拒绝</button>
+                                    <button class="btn btn-primary" onclick="confirmOrder('${order.id}')">确认制作</button>
+                                ` : ''}
+                                ${order.status === 'producing' ? `
+                                    <button class="btn btn-primary" onclick="shipOrder('${order.id}')">发货</button>
+                                ` : ''}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        async function confirmOrder(orderId) {
+            const result = await API.confirmOrder(orderId);
+            if (result.success) {
+                Utils.showToast('已确认，开始制作！');
+                loadSellerOrders();
+            } else {
+                Utils.showToast(result.error || '确认失败', true);
+            }
+        }
+
+        async function rejectOrder(orderId) {
+            if (confirm('确定拒绝该订单吗？')) {
+                const result = await API.rejectOrder(orderId);
+                if (result.success) {
+                    Utils.showToast('已拒绝订单');
+                    loadSellerOrders();
+                }
+            }
+        }
+
+        async function shipOrder(orderId) {
+            const trackingNo = prompt('请输入快递单号：');
+            if (trackingNo) {
+                const result = await API.shipOrder(orderId, trackingNo);
+                if (result.success) {
+                    Utils.showToast('发货成功！');
+                    loadSellerOrders();
+                }
+            }
+        }
+
+        async function loadSellerReviews() {
+            const result = await API.getReviews();
+            if (result.success) {
+                const reviews = result.reviews;
+                const container = document.getElementById('seller-reviews-list');
+
+                if (reviews.length === 0) {
+                    container.innerHTML = '<div class="empty-state"><h3>暂无评价</h3></div>';
+                    return;
+                }
+
+                container.innerHTML = reviews.map(r => `
+                    <div class="review-item">
+                        <div class="review-header">
+                            <div class="review-user">
+                                <img class="review-avatar" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop" alt="">
+                                <span class="review-username">买家用户</span>
+                            </div>
+                            <div class="review-rating">${Utils.renderStars(r.rating)}</div>
+                        </div>
+                        <div class="review-content">${r.content}</div>
+                        ${r.images.length ? `
+                            <div class="review-images">
+                                ${r.images.map(img => `<img class="review-image" src="${img}" alt="">`).join('')}
+                            </div>
+                        ` : ''}
+                        ${r.reply ? `
+                            <div class="review-reply">
+                                <div class="review-reply-label">您的回复：</div>
+                                ${r.reply}
+                            </div>
+                        ` : `
+                            <div style="margin-top: 16px;">
+                                <textarea id="reply-${r.id}" placeholder="回复买家..." style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px;"></textarea>
+                                <button class="btn btn-sm btn-primary" onclick="replyReview('${r.id}')">回复</button>
+                            </div>
+                        `}
+                    </div>
+                `).join('');
+            }
+        }
+
+        async function replyReview(reviewId) {
+            const reply = document.getElementById('reply-' + reviewId).value;
+            if (!reply) {
+                Utils.showToast('请输入回复内容', true);
+                return;
+            }
+            const result = await API.replyReview(reviewId, reply);
+            if (result.success) {
+                Utils.showToast('回复成功！');
+                loadSellerReviews();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSellerProducts();
+        });
+    </script>
+</body>
+</html>

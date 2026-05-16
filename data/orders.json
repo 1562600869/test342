@@ -1,0 +1,43 @@
+[
+  {
+    "id": "order_001",
+    "orderNo": "202402010001",
+    "buyerId": "user_003",
+    "shopId": "shop_001",
+    "items": [
+      {
+        "productId": "prod_001",
+        "product": null,
+        "quantity": 2,
+        "price": 29900,
+        "customRequest": "希望杯底刻上'静心'二字"
+      }
+    ],
+    "totalAmount": 59800,
+    "status": "received",
+    "customRequest": "希望杯底刻上'静心'二字",
+    "trackingNumber": "SF1234567890",
+    "createdAt": "2024-02-01T10:00:00Z",
+    "updatedAt": "2024-02-05T14:30:00Z"
+  },
+  {
+    "id": "order_002",
+    "orderNo": "202402020002",
+    "buyerId": "user_003",
+    "shopId": "shop_002",
+    "items": [
+      {
+        "productId": "prod_003",
+        "product": null,
+        "quantity": 1,
+        "price": 18900,
+        "customRequest": ""
+      }
+    ],
+    "totalAmount": 18900,
+    "status": "producing",
+    "trackingNumber": "",
+    "createdAt": "2024-02-10T09:15:00Z",
+    "updatedAt": "2024-02-10T09:15:00Z"
+  }
+]

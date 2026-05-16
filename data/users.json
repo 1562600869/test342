@@ -1,0 +1,29 @@
+[
+  {
+    "id": "user_001",
+    "username": "crafts_master",
+    "email": "crafts@example.com",
+    "password": "123456",
+    "role": "seller",
+    "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop",
+    "createdAt": "2024-01-01T00:00:00Z"
+  },
+  {
+    "id": "user_002",
+    "username": "artisan_lily",
+    "email": "lily@example.com",
+    "password": "123456",
+    "role": "seller",
+    "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
+    "createdAt": "2024-01-02T00:00:00Z"
+  },
+  {
+    "id": "user_003",
+    "username": "buyer_john",
+    "email": "john@example.com",
+    "password": "123456",
+    "role": "buyer",
+    "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+    "createdAt": "2024-01-03T00:00:00Z"
+  }
+]

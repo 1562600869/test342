@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录/注册 - 手工艺品市集</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="/" class="logo">🎨 手工艺品市集</a>
+                <div class="nav-links">
+                    <a href="/">首页</a>
+                    <a href="/cart">购物车</a>
+                    <a href="/orders">我的订单</a>
+                    <a href="/seller">卖家中心</a>
+                    <a href="/login" class="active">登录</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="login-container">
+            <h1 class="login-title" id="form-title">账号登录</h1>
+
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>用户名</label>
+                    <input type="text" id="login-username" placeholder="请输入用户名" required>
+                </div>
+                <div class="form-group">
+                    <label>密码</label>
+                    <input type="password" id="login-password" placeholder="请输入密码" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">登录</button>
+                </div>
+                <div class="form-footer">
+                    还没有账号？<a href="#" onclick="showRegister()">立即注册</a>
+                </div>
+            </form>
+
+            <form id="register-form" style="display: none;" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>用户名</label>
+                    <input type="text" id="reg-username" placeholder="请输入用户名" required>
+                </div>
+                <div class="form-group">
+                    <label>邮箱</label>
+                    <input type="email" id="reg-email" placeholder="请输入邮箱" required>
+                </div>
+                <div class="form-group">
+                    <label>密码</label>
+                    <input type="password" id="reg-password" placeholder="请输入密码" required>
+                </div>
+                <div class="form-group">
+                    <label>用户类型</label>
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="role" value="buyer" checked>
+                            我是买家
+                        </label>
+                        <label>
+                            <input type="radio" name="role" value="seller">
+                            我是卖家
+                        </label>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">注册</button>
+                </div>
+                <div class="form-footer">
+                    已有账号？<a href="#" onclick="showLogin()">立即登录</a>
+                </div>
+            </form>
+
+            <div style="margin-top: 32px; padding: 16px; background: var(--bg); border-radius: 8px;">
+                <h4 style="margin-bottom: 12px;">演示账号：</h4>
+                <p style="font-size: 14px; color: var(--text-light); margin-bottom: 8px;">
+                    <strong>卖家账号：</strong>crafts_master / 123456
+                </p>
+                <p style="font-size: 14px; color: var(--text-light); margin-bottom: 8px;">
+                    <strong>卖家账号：</strong>artisan_lily / 123456
+                </p>
+                <p style="font-size: 14px; color: var(--text-light);">
+                    <strong>买家账号：</strong>buyer_john / 123456
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>手工艺品市集致力于连接手工艺人与爱好者，让匠心之作被更多人发现。</p>
+                </div>
+                <div class="footer-section">
+                    <h3>商家入驻</h3>
+                    <p>欢迎手工艺创作者入驻开店，分享您的作品与技艺。</p>
+                </div>
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <p>邮箱：contact@craftmarket.com</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/utils.js"></script>
+    <script>
+        function showLogin() {
+            document.getElementById('login-form').style.display = 'block';
+            document.getElementById('register-form').style.display = 'none';
+            document.getElementById('form-title').textContent = '账号登录';
+        }
+
+        function showRegister() {
+            document.getElementById('login-form').style.display = 'none';
+            document.getElementById('register-form').style.display = 'block';
+            document.getElementById('form-title').textContent = '账号注册';
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('login-username').value;
+            const password = document.getElementById('login-password').value;
+
+            const result = await API.login({ username, password });
+            if (result.success) {
+                Utils.showToast('登录成功！');
+                window.location.href = '/';
+            } else {
+                Utils.showToast('用户名或密码错误', true);
+            }
+        }
+
+        async function handleRegister(e) {
+            e.preventDefault();
+            const username = document.getElementById('reg-username').value;
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+            const role = document.querySelector('input[name="role"]:checked').value;
+
+            const result = await API.register({ username, email, password, role });
+            if (result.success) {
+                Utils.showToast('注册成功！请登录');
+                showLogin();
+                document.getElementById('login-username').value = username;
+            } else {
+                Utils.showToast('注册失败，请重试', true);
+            }
+        }
+    </script>
+</body>
+</html>
